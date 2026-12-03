@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102b20">
+    <meta name="description" content="方寸报价工作台静态体验。复核合成案例、查看价格依据、锁定版本并下载示例 Excel。">
+    <title>方寸 · AI 报价工作台</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./assets/styles.css">
+    <link rel="stylesheet" href="./assets/demo.css">
+    <script src="./assets/cases.js" defer></script>
+    <script src="./assets/demo.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar demo-topbar">
+        <a class="brand brand-link" href="#" aria-label="方寸案例首页">
+          <span class="brand__mark" aria-hidden="true">方</span>
+          <span class="brand__copy"><strong>方寸</strong><small>FANGCUN</small></span>
+        </a>
+        <a class="official-link" href="https://fangcun.cogineai.com/" target="_blank" rel="noopener noreferrer">方寸线上站点 ↗</a>
+      </header>
+      <main class="dashboard-main" id="overview">
+        <section class="dashboard-hero demo-hero">
+          <div>
+            <div class="dashboard-hero__eyebrow">智能体涌现奖 · 静态体验</div>
+            <h1>每一项报价，都有来处。</h1>
+            <p>从客户的一段需求开始，逐项核对型号、数量与价格来源。确认后锁定报价，并下载可交付的示例 Excel。</p>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><span>内置案例</span><strong>2 份</strong></div>
+            <div class="hero-stat"><span>产品目录</span><strong>3 SKU</strong></div>
+          </div>
+        </section>
+        <section class="case-section" aria-labelledby="case-heading">
+          <div class="section-title">
+            <h2 id="case-heading">选择一份客户需求</h2>
+            <p>本页使用合成案例，可独立体验。样例 Excel 下载无需付款。</p>
+          </div>
+          <div class="demo-case-grid" id="case-list"></div>
+        </section>
+      </main>
+
+      <main class="dashboard-main" id="workspace" hidden>
+        <div class="workspace-nav"><a href="#">← 全部案例</a><span>静态体验 · 合成资料</span></div>
+        <header class="demo-quote-header">
+          <h1 id="quote-title" tabindex="-1"></h1>
+          <p id="quote-customer"></p>
+        </header>
+        <div class="demo-workspace-grid">
+          <div class="demo-detail-column">
+            <section class="panel demo-panel">
+              <div class="section-title"><h2>客户需求</h2></div>
+              <p class="chat-bubble" id="request-message"></p>
+              <a class="attachment-link" id="request-link" target="_blank" rel="noopener noreferrer">查看原始需求文本 ↗</a>
+            </section>
+            <section class="panel demo-panel">
+              <div class="section-title"><h2>报价项</h2><p>展开价格依据，确认本次采用的型号与报价。</p></div>
+              <div id="quote-items" class="demo-items"></div>
+            </section>
+          </div>
+          <aside class="summary-panel demo-summary" aria-labelledby="summary-title">
+            <div class="summary-panel__head"><span>报价交付</span><h2 id="summary-title">报价摘要</h2></div>
+            <div class="summary-panel__body">
+              <div class="summary-total"><span>报价合计</span><strong id="quote-total"></strong></div>
+              <div class="summary-line"><span>已确认报价项</span><strong id="review-count"></strong></div>
+              <div class="summary-line"><span>目录版本</span><strong>合成目录 V1</strong></div>
+              <p class="summary-note" id="quote-status" role="status" aria-live="polite"></p>
+              <div class="demo-actions">
+                <button class="button button--primary button--wide" id="lock-quote" type="button" disabled>锁定报价版本</button>
+                <a class="button button--primary button--wide" id="download-quote" hidden download>下载示例 Excel</a>
+                <button class="button button--secondary button--wide" id="reset-review" type="button" hidden>重新体验本案例</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+      <noscript><p class="dashboard-main">启用浏览器的 JavaScript 后即可使用方寸静态体验。</p></noscript>
+    </div>
+
+    <template id="case-template">
+      <article class="panel demo-case">
+        <span class="status-pill status-pill--ready">合成案例</span>
+        <h3 class="case-title"></h3>
+        <p class="case-brief"></p>
+        <div class="demo-case-bottom">
+          <div><small>报价金额</small><strong class="case-total"></strong></div>
+          <a class="button button--primary case-link">查看案例 →</a>
+        </div>
+      </article>
+    </template>
+    <template id="item-template">
+      <article class="demo-item">
+        <div class="demo-item-heading">
+          <div><h3 class="item-title"></h3><p class="item-spec"></p></div>
+          <strong class="item-total"></strong>
+        </div>
+        <p class="item-calculation"></p>
+        <details>
+          <summary>查看价格依据</summary>
+          <p class="item-evidence"></p>
+        </details>
+        <label class="review-check"><input type="checkbox"><span>型号、数量和单价已复核</span></label>
+      </article>
+    </template>
+  </body>
+</html>
